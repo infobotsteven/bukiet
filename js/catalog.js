@@ -167,6 +167,18 @@
   /* ------------------------------------------------------------------
      Widok
      ------------------------------------------------------------------ */
+  // Nazwa w arkuszu: rodzaj + „nazwa własna” -> dwa wiersze. Bez cudzysłowu zostaje jeden.
+  const createTitle = (name) => {
+    const title = el("h3", "product__title");
+    const match = String(name).match(/^(.+?)\s+([„"].+[”"])$/);
+    if (!match) {
+      title.textContent = name;
+      return title;
+    }
+    title.append(el("span", "product__type", match[1]), " ", el("span", "product__name", match[2].slice(1, -1)));
+    return title;
+  };
+
   const initCatalog = () => {
     const root = document.querySelector("[data-catalog]");
     if (!root) return;
@@ -245,12 +257,12 @@
       media.append(tags);
 
       const body = el("div", "product__body");
-      body.append(el("h3", "product__title", item.name));
+      body.append(createTitle(item.name));
       if (item.description) body.append(el("p", "product__text", item.description));
 
       const footer = el("div", "product__footer");
       footer.append(el("span", "product__price", formatPrice(item.price)));
-      const button = el("button", "card__link product__cta", "Kontakt →");
+      const button = el("button", "btn btn--gold product__cta", "Kontakt →");
       button.type = "button";
       button.setAttribute("aria-label", `Kontakt w sprawie kompozycji: ${item.name}`);
       button.addEventListener("click", () => requestOrder(item));

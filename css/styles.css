@@ -13,7 +13,6 @@
    9a. Katalog (gotowe kompozycje z arkusza)
   10. O nas
   11. Jak zamówić
-  11a. Odbiór zamówień (mapa)
   12. Galeria
   13. CTA końcowe
   14. Stopka
@@ -27,26 +26,30 @@
 /* 1. Zmienne
    ========================================================================== */
 :root {
-  --color-cream: #f8f3ec;
-  --color-cream-dark: #f1e9df;
-  --color-paper: #fffdf9;
+  --color-art: #f5eee0; /* tło grafik świątecznych */
+  --color-cream: #faf6ec;
+  --color-cream-dark: #f2ebdc;
+  --color-paper: #fdfaf3;
   --color-white: #fff;
   --color-logo-bg: #fdfdfb;
-  --color-olive: #3f4430;
-  --color-gold: #b88a52;
-  --color-gold-dark: #a87943;
-  --color-gold-light: #d9b27c;
-  --color-gold-pale: #f0d5ae;
-  --color-burgundy: #8c2349;
-  --color-text: #302d27;
-  --color-muted: #6f6a5f;
-  --color-footer: #34382a;
-  --color-menu: rgba(48, 48, 39, 0.96);
+  --color-olive: #2b4232;
+  --color-gold: #b8701f;
+  --color-gold-dark: #8f5616;
+  --color-gold-light: #d9a566;
+  --color-gold-pale: #e8d49c;
+  --color-burgundy: #8b2f3c;
+  --color-burgundy-dark: #72242f;
+  --color-green: #42593f;
+  --color-sage: #6f8466;
+  --color-text: #253127;
+  --color-muted: #5f665a;
+  --color-footer: #2b4232;
+  --color-menu: rgba(35, 54, 41, 0.96);
   --color-overlay: rgba(20, 20, 16, 0.62);
   --color-overlay-strong: rgba(20, 20, 16, 0.78);
-  --color-paper-glass: rgba(255, 253, 249, 0.92);
+  --color-paper-glass: rgba(253, 250, 243, 0.92);
   --color-error: #9b2c2c;
-  --color-line: rgba(63, 68, 48, 0.15);
+  --color-line: rgba(43, 66, 50, 0.16);
   --color-success: #2e7d4f;
   --color-success-bg: #eef7f1;
   --color-success-text: #1f5a37;
@@ -182,19 +185,19 @@ h2 {
 }
 
 .btn--gold {
-  background: var(--color-gold);
+  background: var(--color-burgundy);
   color: var(--color-white);
 }
 
 .btn--gold:hover {
-  background: var(--color-gold-dark);
+  background: var(--color-burgundy-dark);
   transform: translateY(-1px);
 }
 
 .btn--outline {
-  border: 1px solid var(--color-gold);
+  border: 1px solid var(--color-burgundy);
   background: transparent;
-  color: var(--color-gold);
+  color: var(--color-burgundy);
 }
 
 .btn--block {
@@ -285,31 +288,35 @@ h2 {
    ========================================================================== */
 .hero {
   --hero-image: url("../assets/images/hero-1600.webp");
-  --hero-overlay: linear-gradient(
-    90deg,
-    rgba(38, 35, 28, 0.7) 0%,
-    rgba(38, 35, 28, 0.55) 35%,
-    rgba(38, 35, 28, 0.28) 58%,
-    rgba(38, 35, 28, 0.05) 80%
-  );
   position: relative;
   display: flex;
   align-items: center;
   min-height: 730px;
   overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(38, 35, 28, 0.55) 0, rgba(38, 35, 28, 0) 190px),
-    var(--hero-overlay),
-    var(--hero-image) center / cover no-repeat;
+  background: var(--color-art);
   color: var(--color-white);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-image) center / cover no-repeat;
 }
 
 .hero::after {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 110px;
-  background: linear-gradient(transparent, var(--color-cream));
+  inset: 0;
+  background:
+    linear-gradient(
+      transparent calc(100% - 190px),
+      rgba(253, 250, 243, 0.08) calc(100% - 140px),
+      rgba(253, 250, 243, 0.3) calc(100% - 95px),
+      rgba(253, 250, 243, 0.68) calc(100% - 50px),
+      var(--color-paper) calc(100% - 2px)
+    ),
+    linear-gradient(rgba(38, 35, 28, 0.45), rgba(38, 35, 28, 0.45));
 }
 
 .hero__content {
@@ -327,29 +334,19 @@ h2 {
 
 .hero__eyebrow {
   margin: 0 0 18px;
+  text-shadow: var(--text-shadow-hero);
   color: var(--color-gold-pale);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  text-shadow: var(--text-shadow-hero);
 }
 
 .hero__copy {
-  max-width: 510px;
+  max-width: 430px;
+  text-shadow: var(--text-shadow-hero);
   margin: 0 0 32px;
-  color: var(--color-white);
   font-size: 18px;
-  text-shadow: var(--text-shadow-hero);
-}
-
-.hero__note {
-  margin: 20px 0 0;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-shadow: var(--text-shadow-hero);
 }
 
 /* 7. Pasek zalet
@@ -360,12 +357,23 @@ h2 {
   margin-top: -38px;
 }
 
+/* Pod hero to samo tło co sekcja oferty, na całą szerokość okna (pasek jest w .container). */
+.trust::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 38px 0 0;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 100vmax var(--color-paper);
+  clip-path: inset(0 -100vmax);
+}
+
 .trust__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   overflow: hidden;
   border-radius: var(--radius-card);
-  background: rgba(255, 253, 249, 0.96);
+  background: rgba(253, 250, 243, 0.96);
   box-shadow: var(--shadow-card);
 }
 
@@ -409,13 +417,13 @@ h2 {
 
 .section-kicker {
   margin: 0 0 12px;
-  color: var(--color-gold);
+  color: var(--color-burgundy);
   font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
 }
 
-/* Złota linia pod nagłówkiem sekcji (O nas, odbiór zamówień). */
+/* Złota linia pod nagłówkiem sekcji (O nas). */
 .divider {
   width: 90px;
   height: 1px;
@@ -475,22 +483,10 @@ h2 {
   padding: 24px;
 }
 
-.card__link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-gold);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
 /* 9a. Katalog (gotowe kompozycje z arkusza)
    ========================================================================== */
 .catalog {
-  background: var(--color-cream);
+  background: var(--color-paper);
 }
 
 .catalog__filters {
@@ -749,6 +745,21 @@ h2 {
   font-size: 26px;
 }
 
+.product__type,
+.product__name {
+  display: block;
+}
+
+.product__type {
+  margin-bottom: 4px;
+  color: var(--color-burgundy);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .product__text {
   display: -webkit-box;
   margin: 0 0 18px;
@@ -772,14 +783,20 @@ h2 {
 .product__price {
   color: var(--color-olive);
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: 16px;
+}
+
+.product__cta {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  white-space: nowrap;
 }
 
 /* Wyróżnione: złota ramka, ciepłe tło, wstążka "Polecane", cena w kolorze bordo. */
 .product--featured {
   border: 2px solid var(--color-gold);
   background: linear-gradient(180deg, #fff8ea, var(--color-white) 55%);
-  box-shadow: 0 16px 44px rgba(184, 138, 82, 0.28);
+  box-shadow: 0 16px 44px rgba(184, 112, 31, 0.28);
 }
 
 .product--featured .product__price {
@@ -836,7 +853,7 @@ h2 {
 /* 11. Jak zamówić
    ========================================================================== */
 .process {
-  background: var(--color-paper);
+  background: var(--color-cream-dark);
 }
 
 .steps {
@@ -856,11 +873,23 @@ h2 {
   width: 54px;
   height: 54px;
   margin: 0 auto 18px;
-  border: 1px solid var(--color-gold);
   border-radius: 50%;
-  color: var(--color-gold);
+  background: var(--color-green);
+  color: var(--color-white);
   font-family: var(--font-serif);
   font-size: 20px;
+}
+
+.step:nth-child(2) .step__number {
+  background: var(--color-burgundy);
+}
+
+.step:nth-child(3) .step__number {
+  background: var(--color-gold);
+}
+
+.step:nth-child(4) .step__number {
+  background: var(--color-sage);
 }
 
 .step__title {
@@ -873,130 +902,6 @@ h2 {
   margin: 0;
   color: var(--color-muted);
   font-size: 14px;
-}
-
-/* 11a. Odbiór zamówień (mapa)
-   ========================================================================== */
-.pickup {
-  background: var(--color-cream);
-}
-
-.pickup__layout {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 56px;
-  align-items: center;
-}
-
-.pickup__stand {
-  margin: 0 0 14px;
-  color: var(--color-olive);
-  font-size: 26px;
-}
-
-.pickup__text {
-  max-width: 480px;
-  margin: 0 0 22px;
-  color: var(--color-muted);
-}
-
-.pickup__stop {
-  margin: 0;
-  color: var(--color-text);
-}
-
-.pickup__label {                       /* wygląd z .section-kicker, tu tylko układ */
-  display: block;
-  margin-bottom: 4px;
-}
-
-/* Mapa odbioru: statyczny obraz z kafelków OpenStreetMap (assets/images/mapa-odbior.webp, zdjęcie z 2026-10-26)
-   z własną pinezką; całość jest linkiem do większej mapy na openstreetmap.org. Nie pobieramy kafelków
-   w trakcie działania strony (serwery OSM potrafią zablokować dostęp niektórym klientom). */
-.pickup__map {
-  position: relative;
-  height: 440px;
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-cream-dark);
-  box-shadow: var(--shadow-card);
-}
-
-.pickup__map-link {
-  position: absolute;
-  inset: 0;
-}
-
-/* Obraz jest większy od ramki i przycinany równo ze wszystkich stron: jego środek (punkt stoiska) leży w środku ramki. */
-.pickup__map-image {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: 750px;                          /* połowa pikseli pliku (gęstość 2×) */
-  max-width: none;
-  height: 550px;
-  margin: -275px 0 0 -375px;
-  filter: sepia(0.18) saturate(0.9);     /* lekko ocieplona mapa pasuje do kremowej palety strony */
-}
-
-/* Pinezka w kolorze marki (bordo z ikony i logo); czubek dokładnie w środku mapy. */
-.pickup__pin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  margin: -46px 0 0 -18px;
-  pointer-events: none;
-}
-
-.map-pin__svg {
-  display: block;
-  width: 36px;
-  height: 46px;
-  filter: drop-shadow(0 3px 4px rgba(20, 18, 12, 0.35));
-}
-
-.map-pin__shape {
-  fill: var(--color-burgundy);
-  stroke: var(--color-white);
-  stroke-width: 2;
-}
-
-.map-pin__dot {
-  fill: var(--color-white);
-}
-
-.pickup__map-hint,
-.pickup__map-credit {
-  position: absolute;
-  bottom: 12px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--color-paper-glass);
-  color: var(--color-olive);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.pickup__map-hint {
-  left: 12px;
-}
-
-.pickup__map-link:hover .pickup__map-hint,
-.pickup__map-link:focus-visible .pickup__map-hint {
-  background: var(--color-white);
-  color: var(--color-gold-dark);
-}
-
-/* Podpis wymagany licencją OpenStreetMap: zawsze widoczny, osobny link (nie wewnątrz linku mapy). */
-.pickup__map-credit {
-  right: 12px;
-  padding: 4px 9px;
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: none;
 }
 
 /* 12. Galeria
@@ -1052,30 +957,36 @@ h2 {
 .final-cta {
   position: relative;
   overflow: hidden;
-  background:
-    linear-gradient(90deg, rgba(46, 44, 35, 0.78), rgba(46, 44, 35, 0.35)),
-    url("../assets/images/cta.webp") center / cover;
-  color: var(--color-white);
+  background: var(--color-art);
+  color: var(--color-text);
+}
+
+.final-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/images/cta.webp") right 75% / cover no-repeat;
 }
 
 .final-cta .container {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  min-height: 430px;
+  min-height: 520px;
 }
 
 .final-cta__copy {
-  max-width: 600px;
+  max-width: 480px;
 }
 
 .final-cta__title {
-  color: var(--color-white);
+  color: var(--color-olive);
   font-size: 54px;
 }
 
 .final-cta__text {
   margin: 0 0 28px;
-  color: rgba(255, 255, 255, 0.85);
   font-size: 17px;
 }
 
@@ -1232,7 +1143,7 @@ h2 {
 .field__control:focus {
   border-color: var(--color-gold);
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(184, 138, 82, 0.25);
+  box-shadow: 0 0 0 3px rgba(184, 112, 31, 0.25);
 }
 
 textarea.field__control {
@@ -1467,6 +1378,19 @@ textarea.field__control {
   }
 }
 
+/* Węższe okna komputerowe: tekst hero niżej (logo sięga w jego kolumnę), mniejsze zdjęcie w dolnym banerze. */
+@media (min-width: 851px) and (max-width: 1100px) {
+  .hero__content {
+    padding-top: 170px;
+  }
+
+  .final-cta::before {
+    background: url("../assets/images/cta.webp") right -60px bottom / auto 80% no-repeat;
+    -webkit-mask-image: linear-gradient(transparent 20%, #000 40%);
+    mask-image: linear-gradient(transparent 20%, #000 40%);
+  }
+}
+
 @media (max-width: 1000px) {
   .catalog__grid > .product {
     flex-basis: calc((100% - var(--catalog-gap)) / 2);
@@ -1508,9 +1432,34 @@ textarea.field__control {
   }
 
   .hero {
-    --hero-overlay: linear-gradient(rgba(38, 35, 28, 0.42), rgba(38, 35, 28, 0.42));
     min-height: 720px;
+  }
+
+  .hero::before {
     background-position: 65% center;
+  }
+
+  .final-cta {
+    color: var(--color-white);
+  }
+
+  .final-cta::before {
+    background-position: 85% center;
+  }
+
+  .final-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(38, 35, 28, 0.45);
+  }
+
+  .final-cta__title {
+    color: var(--color-white);
+  }
+
+  .final-cta .section-kicker {
+    color: var(--color-gold-pale);
   }
 
   .hero__content {
@@ -1529,13 +1478,8 @@ textarea.field__control {
     border-bottom: 1px solid var(--color-line);
   }
 
-  .story,
-  .pickup__layout {
+  .story {
     grid-template-columns: 1fr;
-  }
-
-  .pickup__layout {
-    gap: 36px;
   }
 
   .story__image {
@@ -1580,14 +1524,6 @@ textarea.field__control {
 }
 
 @media (max-width: 520px) {
-  .pickup__map {
-    height: 320px;
-  }
-
-  .pickup__map-hint {
-    bottom: 44px;                        /* nad podpisem OSM, żeby plakietki nie nachodziły na siebie na wąskich ekranach */
-  }
-
   .container {
     width: min(var(--container-width), calc(100% - 28px));
   }
@@ -1603,10 +1539,6 @@ textarea.field__control {
   .brand {
     width: 140px;
     padding: 12px 8px 6px;
-  }
-
-  .hero {
-    min-height: 680px;
   }
 
   .hero__title {
@@ -1637,6 +1569,15 @@ textarea.field__control {
 
   .modal {
     padding: 28px 22px;
+  }
+
+  /* Pionowa grafika z wiankiem na dole banera. */
+  .hero {
+    --hero-image: url("../assets/images/hero-mobile.webp");
+  }
+
+  .hero::before {
+    background-position: center bottom;
   }
 }
 
