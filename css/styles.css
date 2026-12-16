@@ -587,6 +587,10 @@ h2 {
   margin: 0 0 24px;
 }
 
+.catalog__download {
+  margin-top: 22px;
+}
+
 .catalog__summary[hidden] {
   display: none;
 }
